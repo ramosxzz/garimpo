@@ -26,7 +26,7 @@ export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
 
   return (
     <div className="-mx-4 overflow-x-auto px-4 pb-4 sm:-mx-8 sm:px-8">
-      <div className="escalonado grid min-w-[1080px] grid-cols-6 gap-3">
+      <div className="escalonado grid min-w-[1080px] grid-cols-6 gap-3 lg:h-[calc(100svh-230px)] lg:min-h-[460px]">
         {ETAPAS.map((e) => {
           const daqui = lista.filter((c) => c.etapa === e.id);
           return (
@@ -43,7 +43,7 @@ export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
                 setSobre(null);
                 soltar(ev.dataTransfer.getData("text/plain"), e.id);
               }}
-              className={`hachura hachura-cheia flex min-h-[64vh] flex-col rounded-[16px] border p-2.5 transition-colors ${sobre === e.id ? "border-acao bg-acao-suave" : "border-transparent bg-rebaixo/60"}`}
+              className={`hachura hachura-cheia flex min-h-[64vh] flex-col rounded-[16px] border p-2.5 transition-colors lg:min-h-0 ${sobre === e.id ? "border-acao bg-acao-suave" : "border-transparent bg-rebaixo/60"}`}
             >
               <header className="flex items-center justify-between px-1.5 pb-3 pt-1.5">
                 <h2 className="flex items-center gap-2 text-[14px]">
@@ -52,18 +52,18 @@ export function Quadro({ cartoes }: { cartoes: Cartao[] }) {
                 </h2>
                 <span className="num rounded-full bg-superficie px-2 text-[12px] leading-5 text-tinta-2">{daqui.length}</span>
               </header>
-              <ol className="flex flex-col gap-2">
+              <ol className="rolagem-wa -mr-1.5 flex min-h-0 flex-1 flex-col gap-2 overflow-y-auto pr-1.5">
                 {daqui.map((c) => (
                   <li
                     key={c.id}
                     draggable
                     onDragStart={(ev) => ev.dataTransfer.setData("text/plain", c.id)}
-                    className="group cursor-grab rounded-[12px] border border-linha bg-superficie p-3 shadow-[var(--sombra)] transition-shadow hover:shadow-[var(--sombra-alta)] active:cursor-grabbing"
+                    className="group shrink-0 cursor-grab rounded-[12px] border border-linha bg-superficie p-3 shadow-[var(--sombra)] transition-shadow hover:shadow-[var(--sombra-alta)] active:cursor-grabbing"
                   >
                     <div className="flex items-start gap-2.5">
                       <Avatar nome={c.nome} tamanho={28} />
                       <div className="min-w-0">
-                        <Link href={`/negocios/${c.id}`} className="block text-[14px] font-semibold leading-snug hover:underline">
+                        <Link href={`/negocios/${c.id}`} title={c.nome} className="line-clamp-2 break-words text-[14px] font-semibold leading-snug hover:underline">
                           {c.nome}
                         </Link>
                         {c.cidade && <p className="text-[12px] text-tinta-3">{c.cidade}</p>}
